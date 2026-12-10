@@ -10,6 +10,7 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"time"
 
 	uuid "github.com/google/uuid"
 )
@@ -115,8 +116,9 @@ func main() {
 	if httpsPort != "" {
 		httpsHandler := generateHTTPHandler(message + "Through HTTPS connection.\n")
 		httpsServer := &http.Server{
-			Addr:    ":" + httpsPort,
-			Handler: http.HandlerFunc(httpsHandler),
+			Addr:        ":" + httpsPort,
+			Handler:     http.HandlerFunc(httpsHandler),
+			ReadTimeout: 5 * time.Second,
 		}
 		go func() {
 			err := httpsServer.ListenAndServeTLS(tlsCertFile, tlsKeyFile)
